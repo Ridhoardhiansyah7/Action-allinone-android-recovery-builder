@@ -90,17 +90,50 @@ jobs:
         echo "workspace-folder=$(pwd)" >> $GITHUB_OUTPUT
       id: pwd
 
-    - name: Prepare the build environment
+    - name: Prepare the environment
       run: |
-        sudo apt update && sudo apt upgrade -y
-        DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
-            linux-modules-extra-$(uname -r) \
-            git python3 tar aria2
-        git clone https://gitlab.com/OrangeFox/misc/scripts
-        cd scripts
-        sudo bash setup/android_build_env.sh
-        sed -i 's/cd -/cd ../g' setup/install_android_sdk.sh
-        sudo bash setup/install_android_sdk.sh
+        sudo apt-get update
+
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+          bc \
+          bison \
+          build-essential \
+          ccache \
+          curl \
+          flex \
+          g++ \
+          gcc \
+          gperf \
+          imagemagick \
+          lib32ncurses-dev \
+          lib32readline-dev \
+          lib32z1-dev \
+          libbz2-dev \
+          libgl1-mesa-dev \
+          liblz4-dev \
+          liblz4-1 \
+          libncurses-dev \
+          libncurses5-dev \
+          libssl-dev \
+          libxml2-utils \
+          lz4 \
+          lzop \
+          make \
+          ncftp \
+          pngcrush \
+          python3 \
+          python-is-python3 \
+          rsync \
+          schedtool \
+          squashfs-tools \
+          tree \
+          unzip \
+          xsltproc \
+          zip \
+          zlib1g-dev \
+          lib32z1 \
+          lib32gcc-s1 \
+          lib32stdc++6
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
 
     - name: Install OpenJDK
